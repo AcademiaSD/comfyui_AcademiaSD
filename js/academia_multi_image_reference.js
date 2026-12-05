@@ -18,8 +18,10 @@ const BLANK = "@blank";
 // Como llama cada modelo a sus referencias en el prompt: <image1>, <image_0>,
 // <picture2>... El nombre y el primer numero se eligen en el panel.
 // "Picture " es el de MiniMax H3: <Picture 1>, con mayuscula y espacio.
-const TAG_NAMES = ["image", "image_", "picture", "picture_", "Picture "];
-const TAG_LABELS = { "Picture ": "Picture (H3)" };
+const TAG_NAMES = ["image", "image_", "picture", "picture_", "Picture ", "image "];
+const TAG_LABELS = { "Picture ": "Picture (H3)", "image ": "image 1 (Ideogram)" };
+// Ideogram 4.6 cita sus referencias en texto llano, "image 1", "image 2", sin < >.
+const BARE_TAGS = new Set(["image "]);
 
 // Alturas en unidades de GRAFO, calculadas, nunca medidas del DOM. ComfyUI
 // dimensiona los widgets DOM en pixeles de PANTALLA mientras node.size va en
@@ -440,8 +442,11 @@ app.registerExtension({
             };
 
             // <image1>, <image_0>, <picture2>...: el nombre elegido y la cuenta
-            // empezando en 0 o en 1.
-            const tagLabel = (tag) => `<${self.asdTagName}${self.asdTagStart + tag - 1}>`;
+            // empezando en 0 o en 1. Los de BARE_TAGS van sin < >: "image 1".
+            const tagLabel = (tag) => {
+                const t = `${self.asdTagName}${self.asdTagStart + tag - 1}`;
+                return BARE_TAGS.has(self.asdTagName) ? t : `<${t}>`;
+            };
 
             // Con el mapa encendido el rotulo dice cual: lo que sale ya no es la foto.
             const tagText = (i, tag) => {
