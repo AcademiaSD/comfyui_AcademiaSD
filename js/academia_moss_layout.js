@@ -280,19 +280,40 @@ app.registerExtension({
             new ResizeObserver(encajar).observe(stage);
 
             // ---------- fondo ----------
-            const fondo = () => {
-                const inp = self.inputs?.find((i) => i.name === "image");
-                let url = "";
-                if (inp?.link != null) {
-                    const link = app.graph?.links?.[inp.link];
-                    const origin = link ? app.graph.getNodeById(link.origin_id) : null;
-                    const name = origin?.type === "LoadImage" ? origin.widgets?.find((x) => x.name === "image")?.value : null;
-                    if (name) {
-                        const parts = String(name).split(/[\\/]/);
-                        const file = parts.pop();
-                        url = api.apiURL(`/view?filename=${encodeURIComponent(file)}&type=input&subfolder=${encodeURIComponent(parts.join("/"))}`);
-                    } else url = bgExec;
+            // Como findImageFile() de Resolution Calc: atraviesa reroutes y nodos de paso
+            // hasta el fichero de input/ del que sale la imagen. Multi Image Reference (y su
+            // Out) sirve un fichero por salida: se le pregunta por la que llega. Si no hay
+            // fichero, la miniatura que ensene el nodo de origen (imgs), y si no, la de la
+            // ultima ejecucion o del ultimo Analyze.
+            const fuenteImagen = () => {
+                const g = self.graph || app.graph;
+                const enlace = (id) => g?.links?.get?.(id) ?? g?.links?.[id];
+                let inp = self.inputs?.find((i) => i.name === "image");
+                for (let guard = 0; guard < 16; guard++) {
+                    if (!inp || inp.link == null) return { conectado: guard > 0 };
+                    const link = enlace(inp.link);
+                    const origin = link ? g.getNodeById(link.origin_id) : null;
+                    if (!origin) return { conectado: true };
+                    const served = origin.asdRefFileForOutput?.(link.origin_slot);
+                    if (served) return { conectado: true, file: served };
+                    const w = origin.widgets?.find((x) => x.name === "image");
+                    if (typeof w?.value === "string" && w.value) return { conectado: true, file: w.value };
+                    const sig = origin.inputs?.find((i) => i.link != null && (i.type === "IMAGE" || i.type === "*"));
+                    if (!sig) return { conectado: true, src: origin.imgs?.[0]?.src };
+                    inp = sig;
                 }
+                return { conectado: true };
+            };
+            const fondo = () => {
+                const f = fuenteImagen();
+                let url = "";
+                if (f.file) {
+                    const name = String(f.file).replace(/\s*\[(input|output|temp)\]$/, "");
+                    const tipo = /\[output\]$/.test(f.file) ? "output" : /\[temp\]$/.test(f.file) ? "temp" : "input";
+                    const parts = name.split(/[\\/]/);
+                    const file = parts.pop();
+                    url = api.apiURL(`/view?filename=${encodeURIComponent(file)}&type=${tipo}&subfolder=${encodeURIComponent(parts.join("/"))}`);
+                } else if (f.conectado) url = f.src || bgExec;
                 if (url !== bgImg.dataset.src) { bgImg.dataset.src = url; if (url) bgImg.src = url; }
                 bgImg.style.display = url ? "" : "none";
                 bgImg.style.opacity = st.bg_opacity;
@@ -468,6 +489,7 @@ app.registerExtension({
                         inputs: { vlm, image: img, instructions: st.instructions } };
                     const outputs = await runPrompt(prompt);
                     const res = JSON.parse(outputs.moss_analyze?.moss_layout_analysis?.[0] || "{}");
+                    self.asdMossExec({ moss_layout_bg: outputs.moss_analyze?.moss_layout_bg });
                     const nuevas = (res.items || []).map((it) => ({ label: it.label, caption: it.caption || "",
                         text: it.label === "text" ? it.text || "" : undefined, tags: "", palette: "", box: it.box }));
                     if (!nuevas.length) { aviso("⚠ The model found nothing to place.", true); return; }

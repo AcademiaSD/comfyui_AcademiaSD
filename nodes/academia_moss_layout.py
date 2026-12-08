@@ -276,7 +276,8 @@ class AcademiaMossLayoutAnalyze:
             items.append(item)
         out = json.dumps({"caption": str(data.get("caption") or "").strip(), "items": items}, ensure_ascii=False)
         print("[MOSS Layout v{}] analyzed: {} boxes".format(ACADEMIASD_VERSION, len(items)))
-        return {"ui": {"moss_layout_analysis": [out]}, "result": (out,)}
+        # La imagen analizada va tambien al editor, de fondo, venga del nodo que venga.
+        return {"ui": {"moss_layout_analysis": [out], "moss_layout_bg": _vista_fondo(image)}, "result": (out,)}
 
 
 # Layouts guardados (Save/Load del editor) y current.json, el ultimo estado, que el

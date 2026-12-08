@@ -17,6 +17,7 @@ nodes/gemini_api_key.txt
 prompt_lists/
 prompt_projects/
 moss_layouts/
+ideogram_layouts/
 
 # Copias antes de un rediseno. La extension evita que el cargador las vea:
 # recorre *.py, asi que un .py_bak no se importa dos veces.
