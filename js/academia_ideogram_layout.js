@@ -196,7 +196,15 @@ app.registerExtension({
             btn("+ Text", () => nueva("text")).title = "A block of text to render, written exactly as it must appear.";
             bar.appendChild(el("span", "asd-il-sep"));
             btn("Delete box", () => { if (sel >= 0) { st.items.splice(sel, 1); sel = -1; cambio(); } });
-            btn("Clear", () => { if (st.items.length && confirm("Delete all boxes?")) { st.items = []; sel = -1; cambio(); } });
+            // Clear: deja el nodo limpio (escena, estilo, cajas y JSON); se quedan Auto send, la opacidad y las instrucciones de Analyze.
+            btn("Clear", () => {
+                if (!confirm("Clear the scene, the style, all boxes and the JSON?")) return;
+                const v = estadoVacio();
+                st.scene = v.scene; st.items = []; st.json = ""; sel = -1;
+                jsonTa.value = "";
+                cambio();
+                aviso("✔ Cleared");
+            }).title = "Clears the scene, the style, all boxes and the JSON prompt, to start a new layout.";
             bar.appendChild(el("span", "asd-il-sep"));
             let ultimo = "";
             btn("Save JSON", async () => {

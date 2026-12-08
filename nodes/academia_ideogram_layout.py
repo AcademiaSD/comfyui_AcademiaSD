@@ -33,7 +33,7 @@ from server import PromptServer
 try:
     from .. import __version__ as ACADEMIASD_VERSION
 except Exception:
-    ACADEMIASD_VERSION = "2.7.5"
+    ACADEMIASD_VERSION = "2.7.6"
 
 TYPES = ("obj", "text")
 MEDIUMS = ("photograph", "illustration", "3d_render", "painting", "graphic_design")
