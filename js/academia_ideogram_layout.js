@@ -227,6 +227,15 @@ app.registerExtension({
             anaBtn.title = "Looks at the background image with the Qwen3-VL connected to 'vlm' and fills the scene, the style "
                 + "and a box for each subject, object and text it finds.";
             btn("Generate JSON Prompt", () => generar(true), "gen");
+            // Send: con Auto send lo rehace desde las cajas; sin él manda el panel JSON tal cual (compacto si es JSON).
+            btn("Send JSON Prompt", () => {
+                if (st.auto) return generar(true);
+                let t = jsonTa.value.trim();
+                if (!t) return aviso("Empty: nothing to send.", true);
+                try { if (t.startsWith("{")) t = JSON.stringify(JSON.parse(t)); } catch { }
+                if (enviar(true, t)) aviso("✔ sent to Positive");
+            }, "gen").title = "Sends the prompt to the Academia SD CLIP Text Encode Positive now. With Auto send on it is rebuilt "
+                + "from the boxes first; off, the JSON panel is sent as it is.";
             const autoL = el("label", null);
             const auto = el("input"); auto.type = "checkbox";
             auto.onchange = () => { st.auto = auto.checked; jsonTa.readOnly = st.auto; guardar(); if (st.auto) generar(true); };
@@ -518,13 +527,15 @@ app.registerExtension({
             // Auto send: el JSON va al Positive de Academia SD, como en el Prompt Enhancer.
             // Solo si ha cambiado (o siempre con Generate), para no reescribirlo al abrir el workflow.
             let enviado = null;
-            const enviar = (todo = false) => {
-                if (!st.auto || !leido) return false;
+            const enviar = (todo = false, texto = null) => {
+                if ((!st.auto && texto === null) || !leido) return false;
                 const pos = target(POSITIVE);
                 if (pos === undefined) { aviso("⚠ several Positive nodes: select the one to send to", true); return false; }
-                if (!pos || (!todo && st.json === enviado)) return false;
-                pos.asdSetText(st.json);
-                enviado = st.json;
+                if (pos === null && texto !== null) { aviso("⚠ no Academia SD CLIP Text Encode (Positive) in the workflow", true); return false; }
+                const t = texto ?? st.json;
+                if (!pos || (!todo && t === enviado)) return false;
+                pos.asdSetText(t);
+                enviado = t;
                 app.graph.setDirtyCanvas(true, true);
                 return true;
             };

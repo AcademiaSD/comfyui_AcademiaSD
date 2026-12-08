@@ -44,7 +44,7 @@ import comfy.ldm.ideogram4.model as i4
 try:
     from .. import __version__ as ACADEMIASD_VERSION
 except Exception:
-    ACADEMIASD_VERSION = "2.7.4"
+    ACADEMIASD_VERSION = "2.7.5"
 
 LOG = logging.getLogger("AcademiaSD.Ideogram46")
 
