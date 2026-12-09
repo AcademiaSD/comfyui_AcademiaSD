@@ -159,7 +159,14 @@ app.registerExtension({
             btn("+ Character", () => nueva("character"));
             bar.appendChild(el("span", "asd-ml-sep"));
             btn("Delete box", () => { if (sel >= 0) { st.items.splice(sel, 1); sel = -1; cambio(); } });
-            btn("Clear", () => { if (st.items.length && confirm("Delete all boxes?")) { st.items = []; sel = -1; cambio(); } });
+            // Clear: deja el nodo limpio (resumen, cajas y JSON); se quedan Auto send, la opacidad y las instrucciones de Analyze.
+            btn("Clear", () => {
+                if (!confirm("Clear the summary, all boxes and the JSON?")) return;
+                st.summary = estadoVacio().summary; st.items = []; st.json = ""; sel = -1;
+                jsonTa.value = "";
+                cambio();
+                aviso("✔ Cleared");
+            }).title = "Clears the summary, all boxes and the JSON prompt, to start a new layout.";
             bar.appendChild(el("span", "asd-ml-sep"));
             let ultimo = "";
             btn("Save JSON", async () => {
