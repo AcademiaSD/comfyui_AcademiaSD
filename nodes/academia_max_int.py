@@ -16,7 +16,7 @@ the two that are.
 try:
     from .. import __version__ as ACADEMIASD_VERSION
 except Exception:
-    ACADEMIASD_VERSION = "2.7.7"
+    ACADEMIASD_VERSION = "2.7.8"
 
 RANURAS = 8
 

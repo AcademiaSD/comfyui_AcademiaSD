@@ -44,7 +44,7 @@ import comfy.ldm.ideogram4.model as i4
 try:
     from .. import __version__ as ACADEMIASD_VERSION
 except Exception:
-    ACADEMIASD_VERSION = "2.7.7"
+    ACADEMIASD_VERSION = "2.7.8"
 
 LOG = logging.getLogger("AcademiaSD.Ideogram46")
 
@@ -62,7 +62,25 @@ SLOTS = 10
 # Parche del modelo / model patch
 # ---------------------------------------------------------------------------
 
+def _native():
+    """ComfyUI 0.48+ (PR 18322) soporta Ideogram 4.6 de serie: capas, secuencia con
+    referencias y recorte de los 3 tokens del asistente. Entonces no se parchea nada.
+    ComfyUI 0.48+ supports Ideogram 4.6 natively; the patch then stays out of the way."""
+    import inspect
+    try:
+        return "ref_in_channels" in inspect.signature(i4.Ideogram4Transformer2DModel.__init__).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+NATIVE = _native()
+
+
 def _patch():
+    if NATIVE:
+        LOG.info("[AcademiaSD] Ideogram 4.6 supported natively by ComfyUI: patch not needed "
+                 "(use the stock flux2-vae.safetensors as VAE)")
+        return
     if getattr(i4, "_academiasd_ideogram46", False):
         return
     i4._academiasd_ideogram46 = True
@@ -292,12 +310,14 @@ class AcademiaIdeogram46References:
         return {
             "required": {
                 "conditioning": ("CONDITIONING",),
-                "vae": ("VAE", {"tooltip": "The Ideogram 4.6 VAE (ideogram46-vae)."}),
+                "vae": ("VAE", {"tooltip": "ComfyUI 0.48 or newer (native Ideogram 4.6): the stock flux2-vae. "
+                                           "Older ComfyUI: ideogram46-vae. The same VAE as in the VAE Decode."}),
                 "official_prompt_format": ("BOOLEAN", {
                     "default": True,
                     "tooltip": "With references the official pipeline builds the prompt without the final "
                                "'<|im_start|>assistant' line. On: drop those 3 tokens from the encoded prompt, "
-                               "as the official code does. Turn off only if your prompt uses its own template."}),
+                               "as the official code does. Turn off only if your prompt uses its own template. "
+                               "With ComfyUI 0.48 or newer the model drops them itself and this is ignored."}),
             },
             "optional": opt,
         }
@@ -346,7 +366,9 @@ class AcademiaIdeogram46References:
         out = []
         for cond, d in conditioning:
             d = d.copy()
-            if official_prompt_format and not d.get("ideogram46_prompt_trimmed") and cond.shape[1] > ASSISTANT_SUFFIX_TOKENS:
+            # Con el soporte nativo el propio modelo quita esos 3 tokens cuando hay referencias.
+            if (official_prompt_format and not NATIVE and not d.get("ideogram46_prompt_trimmed")
+                    and cond.shape[1] > ASSISTANT_SUFFIX_TOKENS):
                 cond = cond[:, :-ASSISTANT_SUFFIX_TOKENS]
                 am = d.get("attention_mask")
                 if am is not None:
