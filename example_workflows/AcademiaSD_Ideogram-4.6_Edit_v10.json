@@ -1,0 +1,2458 @@
+{
+  "id": "bdcb81a2-3e5f-4921-9cef-9e71f0028323",
+  "revision": 0,
+  "last_node_id": 41,
+  "last_link_id": 75,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -935.7247204603883,
+        -1035.5155239829064
+      ],
+      "size": [
+        419.99999999999994,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "title": "Load Unet",
+      "widgets_values": [
+        "Ideogram-4.6-dev_transformer_w4a8.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "Ideogram-4.6-dev_transformer_w4a8.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -935.7247204603883,
+        -904.868141062797
+      ],
+      "size": [
+        419.99999999999994,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            48,
+            58,
+            61
+          ]
+        }
+      ],
+      "title": "Text encoder",
+      "widgets_values": [
+        "qwen3vl_8b_fp8_scaled.safetensors",
+        "ideogram4",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_fp8_scaled.safetensors",
+        "type": "ideogram4",
+        "device": "default"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        -935.7247204603883,
+        -750.2207581426876
+      ],
+      "size": [
+        420.82730716253445,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3,
+            27
+          ]
+        }
+      ],
+      "widgets_values": [
+        "vae\\ideogram46-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "vae\\ideogram46-vae.safetensors"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 13,
+      "type": "AcademiaSD_MultiImageReference",
+      "pos": [
+        -494.9474481954891,
+        -97.00000000000011
+      ],
+      "size": [
+        801.5920886195495,
+        852
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "b8518a0b0ede7da541059e920dee65ecf5e03afb",
+        "Node name for S&R": "AcademiaSD_MultiImageReference"
+      },
+      "inputs": [
+        {
+          "name": "width",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 51
+        },
+        {
+          "name": "height",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 52
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        "{\"open\":true,\"project\":\"\",\"cnRes\":1024,\"heroH\":560,\"place\":{\"x\":0.5184081767419357,\"y\":0.3305078526203443,\"scale\":0.839619283032301},\"cropPos\":{\"x\":0.5,\"y\":0.5},\"count\":5,\"tagName\":\"image \",\"tagStart\":1,\"slots\":[{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null}]}",
+        32,
+        0,
+        "lanczos",
+        "pad",
+        "#505050",
+        false
+      ],
+      "widgets_values_named": {
+        "refs_data": "{\"open\":true,\"project\":\"\",\"cnRes\":1024,\"heroH\":560,\"place\":{\"x\":0.5184081767419357,\"y\":0.3305078526203443,\"scale\":0.839619283032301},\"cropPos\":{\"x\":0.5,\"y\":0.5},\"count\":5,\"tagName\":\"image \",\"tagStart\":1,\"slots\":[{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null},{\"file\":\"\",\"on\":false,\"cn\":null}]}",
+        "width": 32,
+        "height": 0,
+        "scale_method": "lanczos",
+        "crop": "pad",
+        "pad_color": "#505050",
+        "outpaint": false
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 14,
+      "type": "AcademiaSD_MultiImageReferenceOut",
+      "pos": [
+        685.4224351718724,
+        205.99999999999994
+      ],
+      "size": [
+        295.413671875,
+        258
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 3,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image_1",
+          "type": "IMAGE",
+          "links": [
+            4,
+            43,
+            57
+          ]
+        },
+        {
+          "name": "image_2",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "image_3",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "image_4",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "image_5",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "image_6",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "image_7",
+          "type": "IMAGE",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "image_8",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "image_9",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "image_10",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "Reference_active",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "AcademiaSD_MultiImageReferenceOut",
+      "widgets_values": [
+        "Academia SD Multi Image Reference 🖼️"
+      ],
+      "widgets_values_named": {
+        "source": "Academia SD Multi Image Reference 🖼️"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 15,
+      "type": "AcademiaSD_Ideogram46References",
+      "pos": [
+        683.1771122333528,
+        261
+      ],
+      "size": [
+        328.5885416666665,
+        278
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 22,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "b8518a0b0ede7da541059e920dee65ecf5e03afb",
+        "Node name for S&R": "AcademiaSD_Ideogram46References"
+      },
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 71
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "name": "image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "image_4",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "name": "image_5",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "image_6",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 9
+        },
+        {
+          "name": "image_7",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "name": "image_8",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "name": "image_9",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "name": "image_10",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "scheduler_mu",
+          "type": "FLOAT",
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "reference_tokens",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "official_prompt_format": true
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 5,
+      "type": "BasicGuider",
+      "pos": [
+        714.9403171712099,
+        371.0000000000001
+      ],
+      "size": [
+        240,
+        46
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 23,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "BasicGuider"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 38
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "title": "No CFG (4.6 is CFG-free)",
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 6,
+      "type": "RandomNoise",
+      "pos": [
+        404.9432146424651,
+        648.6712602924794
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "widgets_values": [
+        166474391520500,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 166474391520500,
+        "control_after_generate": "randomize"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 7,
+      "type": "KSamplerSelect",
+      "pos": [
+        689.6085715590903,
+        37.999999999999886
+      ],
+      "size": [
+        254.07755372423935,
+        58
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 8,
+      "type": "Ideogram4Scheduler",
+      "pos": [
+        724.979084915101,
+        150.9999999999999
+      ],
+      "size": [
+        312.19097651150355,
+        178
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 24,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "Ideogram4Scheduler"
+      },
+      "inputs": [
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 50
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 33
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 34
+        },
+        {
+          "name": "mu",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mu"
+          },
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "title": "Ideogram4Scheduler",
+      "widgets_values": [
+        8,
+        1024,
+        1024,
+        0.9034,
+        2.25,
+        0.5
+      ],
+      "widgets_values_named": {
+        "steps": 8,
+        "width": 1024,
+        "height": 1024,
+        "mu": 0.9034,
+        "std": 2.25,
+        "alpha": 0.5
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 9,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        724.979084915101,
+        316.00000000000006
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 35
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "Output = size of image 1",
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 10,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        990.5997335857176,
+        -1035.5155239829064
+      ],
+      "size": [
+        328.4033132835118,
+        106
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 25,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 21
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 22
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 23
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 24
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            26
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": [
+        1351.513708490049,
+        -1035.5155239829064
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 26,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 26
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            42,
+            45
+          ]
+        }
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 16,
+      "type": "Note",
+      "pos": [
+        -942.4918287326392,
+        189.5774335178125
+      ],
+      "size": [
+        420.82730716253445,
+        178
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "How to use",
+      "widgets_values": [
+        "Ideogram 4.6 edit / references (up to 10, about 20 at 1024 px in total).\n\n1. Load the image to edit in slot 1 of Multi Image Reference, other references in the next slots.\n2. Tag is set to \"image 1 (Ideogram)\": the speech-bubble button writes \"image 1\", \"image 2\"... into the prompt.\n3. The output takes the size of image 1, and the scheduler mu follows that size.\n\nNeeds comfyui_AcademiaSD with academia_ideogram46.py: it loads the 4.6 reference layers (ref_latent_proj, reference_latent_indicator) that ComfyUI drops."
+      ],
+      "widgets_values_named": {
+        "text": "Ideogram 4.6 edit / references (up to 10, about 20 at 1024 px in total).\n\n1. Load the image to edit in slot 1 of Multi Image Reference, other references in the next slots.\n2. Tag is set to \"image 1 (Ideogram)\": the speech-bubble button writes \"image 1\", \"image 2\"... into the prompt.\n3. The output takes the size of image 1, and the scheduler mu follows that size.\n\nNeeds comfyui_AcademiaSD with academia_ideogram46.py: it loads the 4.6 reference layers (ref_latent_proj, reference_latent_indicator) that ComfyUI drops."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 18,
+      "type": "AcademiaSD_MultiLora",
+      "pos": [
+        -935.7247204603884,
+        -643.5733752225782
+      ],
+      "size": [
+        420,
+        216
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "b8518a0b0ede7da541059e920dee65ecf5e03afb",
+        "Node name for S&R": "AcademiaSD_MultiLora"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 29
+        },
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            73
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            69
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Standard (Native)",
+        "[{\"enabled\":true,\"name\":\"ideogram_4_turbotime_v1.safetensors\",\"strength\":1},{\"enabled\":false,\"name\":\"Ideogram46_morri_1000s.safetensors\",\"strength\":1.3}]",
+        ""
+      ],
+      "widgets_values_named": {
+        "injection_method": "Standard (Native)",
+        "lora_data": "[{\"enabled\":true,\"name\":\"ideogram_4_turbotime_v1.safetensors\",\"strength\":1},{\"enabled\":false,\"name\":\"Ideogram46_morri_1000s.safetensors\",\"strength\":1.3}]",
+        "UI": ""
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 19,
+      "type": "AcademiaSD_Noise",
+      "pos": [
+        316.6075844873187,
+        362.09394100965307
+      ],
+      "size": [
+        328.4033132835118,
+        153
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "b8518a0b0ede7da541059e920dee65ecf5e03afb",
+        "Node name for S&R": "AcademiaSD_Noise",
+        "seed_history": [
+          1391091788258833,
+          2692581369995905,
+          2427606250998239,
+          1804177584754992,
+          3388111756201975,
+          5995547858166358,
+          5345579917611326,
+          250375621618993,
+          969793987525290,
+          2772743547246735
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "widgets_values": [
+        1391091788258833,
+        "randomize",
+        ""
+      ],
+      "widgets_values_named": {
+        "seed_val": 1391091788258833,
+        "mode": "randomize",
+        "UI": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 20,
+      "type": "AcademiaSD_ResolutionCalc",
+      "pos": [
+        316.6075844873187,
+        -99.00000000000011
+      ],
+      "size": [
+        328.24680298830765,
+        404
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "b8518a0b0ede7da541059e920dee65ecf5e03afb",
+        "Node name for S&R": "AcademiaSD_ResolutionCalc",
+        "ref_size": {
+          "w": 805,
+          "h": 1200
+        },
+        "last_preset": "2:3 (Classic Portrait)"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "WIDTH",
+          "type": "INT",
+          "links": [
+            33,
+            35,
+            51,
+            55,
+            63
+          ]
+        },
+        {
+          "name": "HEIGHT",
+          "type": "INT",
+          "links": [
+            34,
+            36,
+            52,
+            56,
+            64
+          ]
+        },
+        {
+          "name": "RESOLUTION",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        2,
+        "2:3 (Classic Portrait)",
+        "16",
+        false,
+        "1:1"
+      ],
+      "widgets_values_named": {
+        "megapixel": 2,
+        "aspect_ratio": "2:3 (Classic Portrait)",
+        "divisible_by": "16",
+        "custom_ratio": false,
+        "custom_aspect_ratio": "1:1"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 21,
+      "type": "ModelPreviewOverrideKJ",
+      "pos": [
+        989.207943866185,
+        -871.3079409052974
+      ],
+      "size": [
+        694.5169740860124,
+        896.8994950969493
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "0f8f8d7c3e14e855b61261916ee361f6578bff75",
+        "Node name for S&R": "ModelPreviewOverrideKJ"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 72
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "widgets_values": [
+        768,
+        80,
+        true,
+        1,
+        8,
+        "TAE_IDEOGRAM_AcademiaSD.safetensors",
+        ""
+      ],
+      "widgets_values_named": {
+        "max_resolution": 768,
+        "jpeg_quality": 80,
+        "suppress_default_preview": true,
+        "preview_frames": 1,
+        "preview_fps": 8,
+        "tiny_vae": "TAE_IDEOGRAM_AcademiaSD.safetensors",
+        "preview": ""
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 23,
+      "type": "AcademiaSD_SaveAndSend",
+      "pos": [
+        1704.7455265039828,
+        -1035.5155239829064
+      ],
+      "size": [
+        694.5169740860123,
+        1019.4251843663899
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 30,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "b8518a0b0ede7da541059e920dee65ecf5e03afb",
+        "Node name for S&R": "AcademiaSD_SaveAndSend"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 46
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        "Ideogram46_edit",
+        "Academia SD Multi Image Reference 🖼️",
+        "button"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Ideogram46_edit",
+        "target_node_title": "Academia SD Multi Image Reference 🖼️",
+        "🚀 SEND TO EDIT": "button"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 24,
+      "type": "AcademiaSD_PositivePrompt",
+      "pos": [
+        475.9622328801354,
+        -1042.8678238159414
+      ],
+      "size": [
+        495.51484276575195,
+        886.773882806288
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "b8518a0b0ede7da541059e920dee65ecf5e03afb",
+        "Node name for S&R": "AcademiaSD_PositivePrompt"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 58
+        },
+        {
+          "name": "prompt",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": null
+        },
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            68,
+            75
+          ]
+        }
+      ],
+      "widgets_values": [
+        "{\"high_level_description\":\"A confident woman in a red blazer poses against a sunlit wall, with bold red text commanding 'DON'T SCROLL' and motivational phrases around her.\",\"style_description\":{\"aesthetics\":\"Bold, modern, empowering, minimalist, high-contrast\",\"lighting\":\"Strong directional sunlight casting sharp shadows\",\"photo\":\"Medium shot, slightly low angle, shallow depth of field\",\"medium\":\"photograph\",\"color_palette\":[\"#FF0000\",\"#F5F5F5\",\"#333333\"]},\"compositional_deconstruction\":{\"background\":\"Plain white wall with strong shadows from window blinds\",\"elements\":[{\"type\":\"text\",\"bbox\":[13,37,305,972],\"text\":\"DON'T SCROLL\",\"desc\":\"Large, bold, red, sans-serif, uppercase text dominating the top half of the image, casting a slight shadow.\"},{\"type\":\"text\",\"bbox\":[367,53,423,210],\"text\":\"CONFIDENCE IS THE BEST OUTFIT\",\"desc\":\"Small, white, sans-serif, uppercase text positioned to the left of the woman's shoulder, aligned vertically.\"},{\"type\":\"text\",\"bbox\":[477,53,517,168],\"text\":\"BE BOLD.\\nBE YOU.\",\"desc\":\"Small, white, sans-serif, uppercase text positioned below the previous text, with a thin horizontal line separating them.\"},{\"type\":\"text\",\"bbox\":[912,53,952,316],\"text\":\"STYLE SPEAKS\\nLOUDER THAN WORDS.\",\"desc\":\"Small, red, sans-serif, uppercase text positioned at the bottom left corner, aligned vertically.\"},{\"type\":\"text\",\"bbox\":[912,732,952,948],\"text\":\"OWN THE LOOK.\\nOWN THE MOMENT.\",\"desc\":\"Small, white, sans-serif, uppercase text positioned at the bottom right corner, aligned vertically.\"},{\"type\":\"obj\",\"bbox\":[215,0,997,984],\"desc\":\"A woman with shoulder-length brown hair, wearing a red blazer, looking directly at the camera with a confident expression, her right hand resting on her lap, illuminated by strong sunlight from the left.\"}]}}",
+        ""
+      ],
+      "widgets_values_named": {
+        "text": "{\"high_level_description\":\"A confident woman in a red blazer poses against a sunlit wall, with bold red text commanding 'DON'T SCROLL' and motivational phrases around her.\",\"style_description\":{\"aesthetics\":\"Bold, modern, empowering, minimalist, high-contrast\",\"lighting\":\"Strong directional sunlight casting sharp shadows\",\"photo\":\"Medium shot, slightly low angle, shallow depth of field\",\"medium\":\"photograph\",\"color_palette\":[\"#FF0000\",\"#F5F5F5\",\"#333333\"]},\"compositional_deconstruction\":{\"background\":\"Plain white wall with strong shadows from window blinds\",\"elements\":[{\"type\":\"text\",\"bbox\":[13,37,305,972],\"text\":\"DON'T SCROLL\",\"desc\":\"Large, bold, red, sans-serif, uppercase text dominating the top half of the image, casting a slight shadow.\"},{\"type\":\"text\",\"bbox\":[367,53,423,210],\"text\":\"CONFIDENCE IS THE BEST OUTFIT\",\"desc\":\"Small, white, sans-serif, uppercase text positioned to the left of the woman's shoulder, aligned vertically.\"},{\"type\":\"text\",\"bbox\":[477,53,517,168],\"text\":\"BE BOLD.\\nBE YOU.\",\"desc\":\"Small, white, sans-serif, uppercase text positioned below the previous text, with a thin horizontal line separating them.\"},{\"type\":\"text\",\"bbox\":[912,53,952,316],\"text\":\"STYLE SPEAKS\\nLOUDER THAN WORDS.\",\"desc\":\"Small, red, sans-serif, uppercase text positioned at the bottom left corner, aligned vertically.\"},{\"type\":\"text\",\"bbox\":[912,732,952,948],\"text\":\"OWN THE LOOK.\\nOWN THE MOMENT.\",\"desc\":\"Small, white, sans-serif, uppercase text positioned at the bottom right corner, aligned vertically.\"},{\"type\":\"obj\",\"bbox\":[215,0,997,984],\"desc\":\"A woman with shoulder-length brown hair, wearing a red blazer, looking directly at the camera with a confident expression, her right hand resting on her lap, illuminated by strong sunlight from the left.\"}]}}",
+        "UI": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353",
+      "asd_expanded": false,
+      "asd_current_list": "default_positive_prompt",
+      "asd_tray_height": 381,
+      "extensions": {
+        "asd_expanded": false,
+        "asd_current_list": "default_positive_prompt",
+        "asd_tray_height": 381
+      }
+    },
+    {
+      "id": 25,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        2420.28310914178,
+        -1035.5155239829064
+      ],
+      "size": [
+        730.9238645978121,
+        1018.5155239829064
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 27,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "2c5342a8cb0eaecaabf61435a5f37dd594c510ba",
+        "comparer_mode": "Slide"
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 42
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "images",
+          "shape": 3,
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_ylelh_00019_.png&type=temp&subfolder=&rand=0.30224268954646505"
+          }
+        ]
+      ],
+      "widgets_values_named": {
+        "rgthree_comparer": {
+          "images": [
+            {
+              "name": "A",
+              "selected": true,
+              "url": "/api/view?filename=rgthree.compare._temp_ylelh_00019_.png&type=temp&subfolder=&rand=0.30224268954646505",
+              "img": {}
+            }
+          ]
+        }
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 26,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        392.40708182996497,
+        586.517924732611
+      ],
+      "size": [
+        225,
+        26
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 28,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "625efbfa2fc20c31797dfffcbb41a26b6d91ab7b",
+        "Node name for S&R": "easy cleanGpuUsed",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 27,
+      "type": "easy clearCacheAll",
+      "pos": [
+        740.887288040101,
+        426.00000000000017
+      ],
+      "size": [
+        225,
+        26
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 29,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-easy-use",
+        "ver": "625efbfa2fc20c31797dfffcbb41a26b6d91ab7b",
+        "Node name for S&R": "easy clearCacheAll",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 44
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            46
+          ]
+        }
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 32,
+      "type": "PrimitiveInt",
+      "pos": [
+        685.4224351718724,
+        -99.00000000000011
+      ],
+      "size": [
+        258.2636901114572,
+        82
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "title": "Steps",
+      "widgets_values": [
+        4,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 4,
+        "control_after_generate": "fixed"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 33,
+      "type": "AcademiaSD_IdeogramLayout",
+      "pos": [
+        -494.9474481954891,
+        -1035.5155239829064
+      ],
+      "size": [
+        950.1324088107251,
+        886.773882806288
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "0feb3ca56c0c19a4f9e163a3bbcef1e541b77209",
+        "Node name for S&R": "AcademiaSD_IdeogramLayout"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 74
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 55
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 56
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 57
+        },
+        {
+          "name": "vlm",
+          "shape": 7,
+          "type": "CLIP",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        1024,
+        1024,
+        "{\"scene\":{\"description\":\"A confident woman in a red blazer poses against a sunlit wall, with bold red text commanding 'DON'T SCROLL' and motivational phrases around her.\",\"background\":\"Plain white wall with strong shadows from window blinds\",\"style\":{\"on\":true,\"mode\":\"photo\",\"medium\":\"photograph\",\"aesthetics\":\"Bold, modern, empowering, minimalist, high-contrast\",\"lighting\":\"Strong directional sunlight casting sharp shadows\",\"photo\":\"Medium shot, slightly low angle, shallow depth of field\",\"art_style\":\"\",\"palette\":\"#FF0000, #F5F5F5, #333333\"}},\"items\":[{\"type\":\"text\",\"desc\":\"Large, bold, red, sans-serif, uppercase text dominating the top half of the image, casting a slight shadow.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.037,0.013,0.972,0.305],\"text\":\"DON'T SCROLL\"},{\"type\":\"text\",\"desc\":\"Small, white, sans-serif, uppercase text positioned to the left of the woman's shoulder, aligned vertically.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.053,0.367,0.21,0.423],\"text\":\"CONFIDENCE IS THE BEST OUTFIT\"},{\"type\":\"text\",\"desc\":\"Small, white, sans-serif, uppercase text positioned below the previous text, with a thin horizontal line separating them.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.053,0.477,0.168,0.517],\"text\":\"BE BOLD.\\nBE YOU.\"},{\"type\":\"text\",\"desc\":\"Small, red, sans-serif, uppercase text positioned at the bottom left corner, aligned vertically.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.053,0.912,0.316,0.952],\"text\":\"STYLE SPEAKS\\nLOUDER THAN WORDS.\"},{\"type\":\"text\",\"desc\":\"Small, white, sans-serif, uppercase text positioned at the bottom right corner, aligned vertically.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.732,0.912,0.948,0.952],\"text\":\"OWN THE LOOK.\\nOWN THE MOMENT.\"},{\"type\":\"obj\",\"desc\":\"A woman with shoulder-length brown hair, wearing a red blazer, looking directly at the camera with a confident expression, her right hand resting on her lap, illuminated by strong sunlight from the left.\",\"palette\":\"\",\"positioned\":true,\"box\":[0,0.215,0.984,0.997]}],\"auto\":false,\"json\":\"{\\\"high_level_description\\\":\\\"A confident woman in a red blazer poses against a sunlit wall, with bold red text commanding 'DON'T SCROLL' and motivational phrases around her.\\\",\\\"style_description\\\":{\\\"aesthetics\\\":\\\"Bold, modern, empowering, minimalist, high-contrast\\\",\\\"lighting\\\":\\\"Strong directional sunlight casting sharp shadows\\\",\\\"photo\\\":\\\"Medium shot, slightly low angle, shallow depth of field\\\",\\\"medium\\\":\\\"photograph\\\",\\\"color_palette\\\":[\\\"#FF0000\\\",\\\"#F5F5F5\\\",\\\"#333333\\\"]},\\\"compositional_deconstruction\\\":{\\\"background\\\":\\\"Plain white wall with strong shadows from window blinds\\\",\\\"elements\\\":[{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[13,37,305,972],\\\"text\\\":\\\"DON'T SCROLL\\\",\\\"desc\\\":\\\"Large, bold, red, sans-serif, uppercase text dominating the top half of the image, casting a slight shadow.\\\"},{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[367,53,423,210],\\\"text\\\":\\\"CONFIDENCE IS THE BEST OUTFIT\\\",\\\"desc\\\":\\\"Small, white, sans-serif, uppercase text positioned to the left of the woman's shoulder, aligned vertically.\\\"},{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[477,53,517,168],\\\"text\\\":\\\"BE BOLD.\\\\nBE YOU.\\\",\\\"desc\\\":\\\"Small, white, sans-serif, uppercase text positioned below the previous text, with a thin horizontal line separating them.\\\"},{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[912,53,952,316],\\\"text\\\":\\\"STYLE SPEAKS\\\\nLOUDER THAN WORDS.\\\",\\\"desc\\\":\\\"Small, red, sans-serif, uppercase text positioned at the bottom left corner, aligned vertically.\\\"},{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[912,732,952,948],\\\"text\\\":\\\"OWN THE LOOK.\\\\nOWN THE MOMENT.\\\",\\\"desc\\\":\\\"Small, white, sans-serif, uppercase text positioned at the bottom right corner, aligned vertically.\\\"},{\\\"type\\\":\\\"obj\\\",\\\"bbox\\\":[215,0,997,984],\\\"desc\\\":\\\"A woman with shoulder-length brown hair, wearing a red blazer, looking directly at the camera with a confident expression, her right hand resting on her lap, illuminated by strong sunlight from the left.\\\"}]}}\",\"bg_opacity\":0.35,\"instructions\":\"\"}",
+        ""
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "layout_data": "{\"scene\":{\"description\":\"A confident woman in a red blazer poses against a sunlit wall, with bold red text commanding 'DON'T SCROLL' and motivational phrases around her.\",\"background\":\"Plain white wall with strong shadows from window blinds\",\"style\":{\"on\":true,\"mode\":\"photo\",\"medium\":\"photograph\",\"aesthetics\":\"Bold, modern, empowering, minimalist, high-contrast\",\"lighting\":\"Strong directional sunlight casting sharp shadows\",\"photo\":\"Medium shot, slightly low angle, shallow depth of field\",\"art_style\":\"\",\"palette\":\"#FF0000, #F5F5F5, #333333\"}},\"items\":[{\"type\":\"text\",\"desc\":\"Large, bold, red, sans-serif, uppercase text dominating the top half of the image, casting a slight shadow.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.037,0.013,0.972,0.305],\"text\":\"DON'T SCROLL\"},{\"type\":\"text\",\"desc\":\"Small, white, sans-serif, uppercase text positioned to the left of the woman's shoulder, aligned vertically.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.053,0.367,0.21,0.423],\"text\":\"CONFIDENCE IS THE BEST OUTFIT\"},{\"type\":\"text\",\"desc\":\"Small, white, sans-serif, uppercase text positioned below the previous text, with a thin horizontal line separating them.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.053,0.477,0.168,0.517],\"text\":\"BE BOLD.\\nBE YOU.\"},{\"type\":\"text\",\"desc\":\"Small, red, sans-serif, uppercase text positioned at the bottom left corner, aligned vertically.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.053,0.912,0.316,0.952],\"text\":\"STYLE SPEAKS\\nLOUDER THAN WORDS.\"},{\"type\":\"text\",\"desc\":\"Small, white, sans-serif, uppercase text positioned at the bottom right corner, aligned vertically.\",\"palette\":\"\",\"positioned\":true,\"box\":[0.732,0.912,0.948,0.952],\"text\":\"OWN THE LOOK.\\nOWN THE MOMENT.\"},{\"type\":\"obj\",\"desc\":\"A woman with shoulder-length brown hair, wearing a red blazer, looking directly at the camera with a confident expression, her right hand resting on her lap, illuminated by strong sunlight from the left.\",\"palette\":\"\",\"positioned\":true,\"box\":[0,0.215,0.984,0.997]}],\"auto\":false,\"json\":\"{\\\"high_level_description\\\":\\\"A confident woman in a red blazer poses against a sunlit wall, with bold red text commanding 'DON'T SCROLL' and motivational phrases around her.\\\",\\\"style_description\\\":{\\\"aesthetics\\\":\\\"Bold, modern, empowering, minimalist, high-contrast\\\",\\\"lighting\\\":\\\"Strong directional sunlight casting sharp shadows\\\",\\\"photo\\\":\\\"Medium shot, slightly low angle, shallow depth of field\\\",\\\"medium\\\":\\\"photograph\\\",\\\"color_palette\\\":[\\\"#FF0000\\\",\\\"#F5F5F5\\\",\\\"#333333\\\"]},\\\"compositional_deconstruction\\\":{\\\"background\\\":\\\"Plain white wall with strong shadows from window blinds\\\",\\\"elements\\\":[{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[13,37,305,972],\\\"text\\\":\\\"DON'T SCROLL\\\",\\\"desc\\\":\\\"Large, bold, red, sans-serif, uppercase text dominating the top half of the image, casting a slight shadow.\\\"},{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[367,53,423,210],\\\"text\\\":\\\"CONFIDENCE IS THE BEST OUTFIT\\\",\\\"desc\\\":\\\"Small, white, sans-serif, uppercase text positioned to the left of the woman's shoulder, aligned vertically.\\\"},{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[477,53,517,168],\\\"text\\\":\\\"BE BOLD.\\\\nBE YOU.\\\",\\\"desc\\\":\\\"Small, white, sans-serif, uppercase text positioned below the previous text, with a thin horizontal line separating them.\\\"},{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[912,53,952,316],\\\"text\\\":\\\"STYLE SPEAKS\\\\nLOUDER THAN WORDS.\\\",\\\"desc\\\":\\\"Small, red, sans-serif, uppercase text positioned at the bottom left corner, aligned vertically.\\\"},{\\\"type\\\":\\\"text\\\",\\\"bbox\\\":[912,732,952,948],\\\"text\\\":\\\"OWN THE LOOK.\\\\nOWN THE MOMENT.\\\",\\\"desc\\\":\\\"Small, white, sans-serif, uppercase text positioned at the bottom right corner, aligned vertically.\\\"},{\\\"type\\\":\\\"obj\\\",\\\"bbox\\\":[215,0,997,984],\\\"desc\\\":\\\"A woman with shoulder-length brown hair, wearing a red blazer, looking directly at the camera with a confident expression, her right hand resting on her lap, illuminated by strong sunlight from the left.\\\"}]}}\",\"bg_opacity\":0.35,\"instructions\":\"\"}",
+        "editor": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 36,
+      "type": "AcademiaSD_Downloader",
+      "pos": [
+        -494.9474481954891,
+        861.2726951435236
+      ],
+      "size": [
+        1906.4336671526062,
+        605.2180022827242
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "academiasd",
+        "ver": "bd245e7fbfdeb0784d0c873f29814fcfbbb1ebbd",
+        "Node name for S&R": "AcademiaSD_Downloader"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "UI": ""
+      },
+      "color": "#323",
+      "bgcolor": "#535",
+      "academia_models": [
+        {
+          "enabled": true,
+          "url": "https://huggingface.co/AcademiaSD/Ideogram4.6_weights/tree/main",
+          "selected_url": "https://huggingface.co/AcademiaSD/Ideogram4.6_weights/resolve/main/Ideogram-4.6-dev_transformer_w4a8.safetensors",
+          "filename": "Ideogram-4.6-dev_transformer_w4a8.safetensors",
+          "filesize": "5.9 GB",
+          "folder": "diffusion_models",
+          "subfolder": ""
+        },
+        {
+          "enabled": true,
+          "url": "https://huggingface.co/Comfy-Org/Ideogram-4/tree/main/",
+          "selected_url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/text_encoders/qwen3vl_8b_fp8_scaled.safetensors",
+          "filename": "qwen3vl_8b_fp8_scaled.safetensors",
+          "filesize": "9.86 GB",
+          "folder": "text_encoders",
+          "subfolder": ""
+        },
+        {
+          "enabled": true,
+          "url": "https://huggingface.co/AcademiaSD/TAE_Ideogram",
+          "selected_url": "https://huggingface.co/AcademiaSD/TAE_Ideogram/resolve/main/TAE_IDEOGRAM_AcademiaSD.safetensors",
+          "filename": "TAE_IDEOGRAM_AcademiaSD.safetensors",
+          "filesize": "3.18 MB",
+          "folder": "vae_approx",
+          "subfolder": ""
+        },
+        {
+          "enabled": true,
+          "url": "https://huggingface.co/AcademiaSD/Ideogram4.6_weights/tree/main",
+          "selected_url": "https://huggingface.co/AcademiaSD/Ideogram4.6_weights/resolve/main/vae/ideogram46-vae.safetensors",
+          "filename": "ideogram46-vae.safetensors",
+          "filesize": "320.64 MB",
+          "folder": "vae",
+          "subfolder": ""
+        },
+        {
+          "enabled": true,
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/tree/main",
+          "selected_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+          "filename": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+          "filesize": "801.14 MB",
+          "folder": "loras",
+          "subfolder": ""
+        },
+        {
+          "enabled": true,
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/tree/main",
+          "selected_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/vae/flux2-vae.safetensors",
+          "filename": "flux2-vae.safetensors",
+          "filesize": "320.64 MB",
+          "folder": "vae",
+          "subfolder": ""
+        },
+        {
+          "enabled": true,
+          "url": "https://huggingface.co/ostris/ideogram_4_turbotime_lora",
+          "selected_url": "https://huggingface.co/ostris/ideogram_4_turbotime_lora/resolve/main/ideogram_4_turbotime_v1.safetensors",
+          "filename": "ideogram_4_turbotime_v1.safetensors",
+          "filesize": "807.55 MB",
+          "folder": "loras",
+          "subfolder": ""
+        }
+      ],
+      "extensions": {
+        "academia_models": [
+          {
+            "enabled": true,
+            "url": "https://huggingface.co/AcademiaSD/Ideogram4.6_weights/tree/main",
+            "selected_url": "https://huggingface.co/AcademiaSD/Ideogram4.6_weights/resolve/main/Ideogram-4.6-dev_transformer_w4a8.safetensors",
+            "filename": "Ideogram-4.6-dev_transformer_w4a8.safetensors",
+            "filesize": "5.9 GB",
+            "folder": "diffusion_models",
+            "subfolder": ""
+          },
+          {
+            "enabled": true,
+            "url": "https://huggingface.co/Comfy-Org/Ideogram-4/tree/main/",
+            "selected_url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/text_encoders/qwen3vl_8b_fp8_scaled.safetensors",
+            "filename": "qwen3vl_8b_fp8_scaled.safetensors",
+            "filesize": "9.86 GB",
+            "folder": "text_encoders",
+            "subfolder": ""
+          },
+          {
+            "enabled": true,
+            "url": "https://huggingface.co/AcademiaSD/TAE_Ideogram",
+            "selected_url": "https://huggingface.co/AcademiaSD/TAE_Ideogram/resolve/main/TAE_IDEOGRAM_AcademiaSD.safetensors",
+            "filename": "TAE_IDEOGRAM_AcademiaSD.safetensors",
+            "filesize": "3.18 MB",
+            "folder": "vae_approx",
+            "subfolder": ""
+          },
+          {
+            "enabled": true,
+            "url": "https://huggingface.co/AcademiaSD/Ideogram4.6_weights/tree/main",
+            "selected_url": "https://huggingface.co/AcademiaSD/Ideogram4.6_weights/resolve/main/vae/ideogram46-vae.safetensors",
+            "filename": "ideogram46-vae.safetensors",
+            "filesize": "320.64 MB",
+            "folder": "vae",
+            "subfolder": ""
+          },
+          {
+            "enabled": true,
+            "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/tree/main",
+            "selected_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+            "filename": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+            "filesize": "801.14 MB",
+            "folder": "loras",
+            "subfolder": ""
+          },
+          {
+            "enabled": true,
+            "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/tree/main",
+            "selected_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/vae/flux2-vae.safetensors",
+            "filename": "flux2-vae.safetensors",
+            "filesize": "320.64 MB",
+            "folder": "vae",
+            "subfolder": ""
+          },
+          {
+            "enabled": true,
+            "url": "https://huggingface.co/ostris/ideogram_4_turbotime_lora",
+            "selected_url": "https://huggingface.co/ostris/ideogram_4_turbotime_lora/resolve/main/ideogram_4_turbotime_v1.safetensors",
+            "filename": "ideogram_4_turbotime_v1.safetensors",
+            "filesize": "807.55 MB",
+            "folder": "loras",
+            "subfolder": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "type": "LoraLoader",
+      "pos": [
+        -942.4918287326392,
+        3.9999999999998863
+      ],
+      "size": [
+        414.0601988902836,
+        126
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.48.0",
+        "Node name for S&R": "LoraLoader",
+        "models": [
+          {
+            "name": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+            "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+            "directory": "loras"
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 73
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 61
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            72
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            59,
+            74
+          ]
+        }
+      ],
+      "title": "Magic prompt LoRA (text encoder only)",
+      "widgets_values": [
+        "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+        "strength_model": 0,
+        "strength_clip": 1
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 38,
+      "type": "Ideogram46MagicPrompt",
+      "pos": [
+        -840.886768901372,
+        427.1548670356251
+      ],
+      "size": [
+        450,
+        332
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 18,
+      "mode": 0,
+      "showAdvanced": true,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.48.0",
+        "Node name for S&R": "Ideogram46MagicPrompt"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 59
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 75
+        },
+        {
+          "name": "width",
+          "shape": 7,
+          "type": "INT",
+          "link": 63
+        },
+        {
+          "name": "height",
+          "shape": 7,
+          "type": "INT",
+          "link": 64
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "caption",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            66
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        42,
+        "fixed",
+        8192,
+        0.7,
+        20,
+        0.8
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "max_length": 8192,
+        "temperature": 0.7,
+        "top_k": 20,
+        "top_p": 0.8
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 39,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        -935.7247204603883,
+        -99.00000000000011
+      ],
+      "size": [
+        414.0601988902836,
+        58
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.48.0",
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            65
+          ]
+        }
+      ],
+      "title": "Magic prompt (rewrite the prompt into a caption)",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "value": false
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 40,
+      "type": "ComfySwitchNode",
+      "pos": [
+        -837.0725016337474,
+        486.7323005534377
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.48.0",
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 65
+        },
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "STRING",
+          "link": 68
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "STRING",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            70
+          ]
+        }
+      ],
+      "title": "Use the magic prompt caption",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 41,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -835.6758923353883,
+        546.3097340712503
+      ],
+      "size": [
+        390,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 21,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.48.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 70
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 69
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            71
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (no LoRA)",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    }
+  ],
+  "links": [
+    [
+      3,
+      3,
+      0,
+      15,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      15,
+      0,
+      5,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      6,
+      0,
+      10,
+      0,
+      "NOISE"
+    ],
+    [
+      22,
+      5,
+      0,
+      10,
+      1,
+      "GUIDER"
+    ],
+    [
+      23,
+      7,
+      0,
+      10,
+      2,
+      "SAMPLER"
+    ],
+    [
+      24,
+      8,
+      0,
+      10,
+      3,
+      "SIGMAS"
+    ],
+    [
+      25,
+      9,
+      0,
+      10,
+      4,
+      "LATENT"
+    ],
+    [
+      26,
+      10,
+      0,
+      11,
+      0,
+      "LATENT"
+    ],
+    [
+      27,
+      3,
+      0,
+      11,
+      1,
+      "VAE"
+    ],
+    [
+      18,
+      15,
+      3,
+      8,
+      3,
+      "FLOAT"
+    ],
+    [
+      29,
+      1,
+      0,
+      18,
+      0,
+      "MODEL"
+    ],
+    [
+      31,
+      19,
+      0,
+      6,
+      0,
+      "INT"
+    ],
+    [
+      33,
+      20,
+      0,
+      8,
+      1,
+      "INT"
+    ],
+    [
+      34,
+      20,
+      1,
+      8,
+      2,
+      "INT"
+    ],
+    [
+      35,
+      20,
+      0,
+      9,
+      0,
+      "INT"
+    ],
+    [
+      36,
+      20,
+      1,
+      9,
+      1,
+      "INT"
+    ],
+    [
+      38,
+      21,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      42,
+      11,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      14,
+      0,
+      25,
+      1,
+      "IMAGE"
+    ],
+    [
+      44,
+      26,
+      0,
+      27,
+      0,
+      "*"
+    ],
+    [
+      45,
+      11,
+      0,
+      26,
+      0,
+      "IMAGE"
+    ],
+    [
+      46,
+      27,
+      0,
+      23,
+      0,
+      "IMAGE"
+    ],
+    [
+      50,
+      32,
+      0,
+      8,
+      0,
+      "INT"
+    ],
+    [
+      55,
+      20,
+      0,
+      33,
+      1,
+      "INT"
+    ],
+    [
+      56,
+      20,
+      1,
+      33,
+      2,
+      "INT"
+    ],
+    [
+      51,
+      20,
+      0,
+      13,
+      0,
+      "INT"
+    ],
+    [
+      52,
+      20,
+      1,
+      13,
+      1,
+      "INT"
+    ],
+    [
+      4,
+      14,
+      0,
+      15,
+      2,
+      "IMAGE"
+    ],
+    [
+      5,
+      14,
+      1,
+      15,
+      3,
+      "IMAGE"
+    ],
+    [
+      6,
+      14,
+      2,
+      15,
+      4,
+      "IMAGE"
+    ],
+    [
+      7,
+      14,
+      3,
+      15,
+      5,
+      "IMAGE"
+    ],
+    [
+      8,
+      14,
+      4,
+      15,
+      6,
+      "IMAGE"
+    ],
+    [
+      9,
+      14,
+      5,
+      15,
+      7,
+      "IMAGE"
+    ],
+    [
+      10,
+      14,
+      6,
+      15,
+      8,
+      "IMAGE"
+    ],
+    [
+      11,
+      14,
+      7,
+      15,
+      9,
+      "IMAGE"
+    ],
+    [
+      12,
+      14,
+      8,
+      15,
+      10,
+      "IMAGE"
+    ],
+    [
+      13,
+      14,
+      9,
+      15,
+      11,
+      "IMAGE"
+    ],
+    [
+      48,
+      2,
+      0,
+      18,
+      1,
+      "CLIP"
+    ],
+    [
+      57,
+      14,
+      0,
+      33,
+      3,
+      "IMAGE"
+    ],
+    [
+      58,
+      2,
+      0,
+      24,
+      0,
+      "CLIP"
+    ],
+    [
+      59,
+      37,
+      1,
+      38,
+      0,
+      "CLIP"
+    ],
+    [
+      61,
+      2,
+      0,
+      37,
+      1,
+      "CLIP"
+    ],
+    [
+      63,
+      20,
+      0,
+      38,
+      2,
+      "INT"
+    ],
+    [
+      64,
+      20,
+      1,
+      38,
+      3,
+      "INT"
+    ],
+    [
+      65,
+      39,
+      0,
+      40,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      66,
+      38,
+      0,
+      40,
+      2,
+      "STRING"
+    ],
+    [
+      68,
+      24,
+      1,
+      40,
+      1,
+      "STRING"
+    ],
+    [
+      69,
+      18,
+      1,
+      41,
+      1,
+      "CLIP"
+    ],
+    [
+      70,
+      40,
+      0,
+      41,
+      0,
+      "STRING"
+    ],
+    [
+      71,
+      41,
+      0,
+      15,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      72,
+      37,
+      0,
+      21,
+      0,
+      "MODEL"
+    ],
+    [
+      73,
+      18,
+      0,
+      37,
+      0,
+      "MODEL"
+    ],
+    [
+      74,
+      37,
+      1,
+      33,
+      0,
+      "CLIP"
+    ],
+    [
+      75,
+      24,
+      1,
+      38,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7627768444385521,
+      "offset": [
+        1096.2189066366445,
+        1216.1005931570696
+      ]
+    },
+    "frontendVersion": "1.61.13",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "extensions": {
+    "seed_widgets": {
+      "6": 0
+    }
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "6": 0,
+    "38": 1
+  }
+}
